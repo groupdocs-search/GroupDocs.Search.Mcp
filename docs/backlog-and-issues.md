@@ -14,6 +14,22 @@ NuGet.org's 250 MB limit, so there is no `dnx` path. Registry entry is registere
 
 ## Known issues & limitations
 
+Found while capturing the docs traces against 26.10.1 (2026-10-15):
+
+- [ ] P1 `get_text_fragments` leaks the absolute storage path: a match in the engine's `filename`
+      field is printed as `[filename] …C:\…\docsile.pdf…` (in Docker `/data/…`). Every other
+      response is storage-relative. Map the field to `IndexPaths.ToStorageRelative` or skip it.
+- [ ] P1 A bare `daterange(…)` matches **every** recently written file: the engine indexes the file's
+      `creationdate` / `modificationdate` as fields. `content: daterange(…)` searches dates written in
+      the documents. Teach `content:` in the `search` description (and consider defaulting to it).
+- [ ] P2 Evaluation mode writes *"Evaluation only. Created with GroupDocs.Parser for .NET…"* into the
+      indexed text of DOCX and PDF files, so it appears in fragments. Say so in the `evaluation`
+      note; re-index after licensing to drop it.
+- [ ] P2 `search` says "ranked by relevance" but returns documents in engine order (trace: 0.023,
+      0.038, 0.023). Sort `documents` by `relevance` descending, or drop the claim.
+- [ ] P3 Fragment context can run across field boundaries (a content fragment may start with the
+      tail of the file-date fields, e.g. `pdf10/15/2026 22:33:46…`).
+
 - **Delete granularity (engine).** `Index.Delete` accepts only paths that were passed to `Add`.
   A file inside an indexed folder cannot be removed alone (`"The path is not indexed"`; the
   document-key overload refuses filesystem documents). `remove_from_index` explains and lists the
@@ -44,6 +60,10 @@ NuGet.org's 250 MB limit, so there is no `dnx` path. Registry entry is registere
 
 ## Testing & CI
 
+- [x] P1 A release started from the Actions tab (Publish Prod, workflow_dispatch) never built the image: the tag
+      the release job creates with the workflow token cannot trigger publish_docker.yml, so the registry job
+      timed out on "image not on GHCR yet" (26.10.0 and 26.10.1 both hit it). The registry job now starts
+      publish_docker.yml itself on a manual release (workflow-only; takes effect from master, no release needed).
 - [x] P1 Run the Tests repo's docker channel against the published image — first run (26.10.0) failed on Linux with
       `Permission denied` on `/data/.groupdocs-search-index`; fixed in 26.10.1 (fixture runs `--user`, server explains the fix).
 - [ ] P2 Family-wide: every image runs as uid 1654, so on Linux any write to a bind-mounted folder the user owns fails
@@ -55,7 +75,8 @@ NuGet.org's 250 MB limit, so there is no `dnx` path. Registry entry is registere
 
 - [ ] P1 Docs section `docs.groupdocs.com/search/mcp/` via the kit's MCP docs generator.
 - [ ] P2 Launch blog post and forum announcement.
-- [ ] P2 Docker Hub mirror once `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` exist in the org.
+- [x] P2 Docker Hub mirror — the org has `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN`; `docker.io/groupdocs/search-net-mcp`
+      carries `26.10.1` and `latest` (verified 2026-10-15).
 
 ## Platform & infra (longer-term)
 
