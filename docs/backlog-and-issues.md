@@ -4,7 +4,7 @@ Running list of ideas, planned work, and known limitations for the GroupDocs.Sea
 Grouped by topic. Terse on purpose — each line is a ticket, not an essay. `[ ]` = open,
 `[x]` = shipped (kept for context).
 
-**Current surface (26.10.1):** `create_index`, `add_to_index`, `update_index`, `remove_from_index`,
+**Current surface (26.12.0):** `create_index`, `add_to_index`, `update_index`, `remove_from_index`,
 `search`, `get_text_fragments`, `get_index_info`, plus Core's `get_license_status`.
 
 **Channel: Docker/GHCR only (OCI).** The packed tool is 280.9 MiB (measured 2026-10-14), over
@@ -16,19 +16,30 @@ NuGet.org's 250 MB limit, so there is no `dnx` path. Registry entry is registere
 
 Found while capturing the docs traces against 26.10.1 (2026-10-15):
 
-- [ ] P1 `get_text_fragments` leaks the absolute storage path: a match in the engine's `filename`
-      field is printed as `[filename] …C:\…\docsile.pdf…` (in Docker `/data/…`). Every other
+- [x] P1 `get_text_fragments` leaks the absolute storage path: a match in the engine's `filename`
+      field is printed as `[filename] …C:\…\docs\file.pdf…` (in Docker `/data/…`). Every other
       response is storage-relative. Map the field to `IndexPaths.ToStorageRelative` or skip it.
+      *Still present on engine 26.11.0 (re-checked 2026-11-30); fixed in 26.12.0: the `filename` field prints
+      the storage-relative path. Regression test `TextFragments_FileNameMatch_ShowsTheStorageRelativePath`.*
 - [ ] P1 A bare `daterange(…)` matches **every** recently written file: the engine indexes the file's
       `creationdate` / `modificationdate` as fields. `content: daterange(…)` searches dates written in
       the documents. Teach `content:` in the `search` description (and consider defaulting to it).
+      *Still present on 26.11.0 (2026-11-30: a bare range over 2000-2100 matched all 3 files through
+      `creationdate`/`modificationdate`; `content: daterange(…)` matched none). Kept: the fix changes the tool
+      description (a contract change for the docs) and needs a decision on defaulting to `content:`.*
 - [ ] P2 Evaluation mode writes *"Evaluation only. Created with GroupDocs.Parser for .NET…"* into the
       indexed text of DOCX and PDF files, so it appears in fragments. Say so in the `evaluation`
       note; re-index after licensing to drop it.
-- [ ] P2 `search` says "ranked by relevance" but returns documents in engine order (trace: 0.023,
+      *Still present on 26.11.0 (the PDF sample's fragment carries the line). Kept: a wording change of the
+      shared evaluation note, not a one-liner fix.*
+- [x] P2 `search` says "ranked by relevance" but returns documents in engine order (trace: 0.023,
       0.038, 0.023). Sort `documents` by `relevance` descending, or drop the claim.
+      *Still present on 26.11.0 (0.038 before 0.147); fixed in 26.12.0 - sorted before the top N is taken.
+      Regression test `Documents_AreOrderedByRelevance`.*
 - [ ] P3 Fragment context can run across field boundaries (a content fragment may start with the
       tail of the file-date fields, e.g. `pdf10/15/2026 22:33:46…`).
+      *Not reproduced on 26.11.0 with TXT and PDF fixtures (2026-11-30); kept open until checked on the
+      traces' DOCX set.*
 
 - **Delete granularity (engine).** `Index.Delete` accepts only paths that were passed to `Add`.
   A file inside an indexed folder cannot be removed alone (`"The path is not indexed"`; the

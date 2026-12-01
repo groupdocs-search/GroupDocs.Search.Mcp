@@ -37,7 +37,7 @@ docker run --rm -i \
 ```
 
 Images are multi-arch (`linux/amd64` + `linux/arm64`), tagged `latest` plus an immutable version tag
-per release (e.g. `:26.10.1`). To pin, replace `:latest` with the version tag — recommended for shared
+per release (e.g. `:26.12.0`). To pin, replace `:latest` with the version tag — recommended for shared
 configs and CI.
 
 ### Linux: run the container as your user

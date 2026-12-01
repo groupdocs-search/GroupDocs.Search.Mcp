@@ -55,7 +55,9 @@ public static class SearchTool
 
                 var result = index.Search(query, options);
                 var take = Math.Clamp(maxResults, 1, 1000);
-                var documents = result.Take(take).Select(d => new
+                // The engine returns documents in its own order, not by relevance; the description
+                // promises "ranked by relevance", so sort before taking the top N.
+                var documents = result.OrderByDescending(d => d.Relevance).Take(take).Select(d => new
                 {
                     filePath = IndexPaths.ToStorageRelative(config, d.DocumentInfo.FilePath),
                     innerPath = string.IsNullOrEmpty(d.DocumentInfo.InnerPath) ? null : d.DocumentInfo.InnerPath,

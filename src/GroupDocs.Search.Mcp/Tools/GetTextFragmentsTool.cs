@@ -74,6 +74,17 @@ public static class GetTextFragmentsTool
                     var written = 0;
                     foreach (var container in highlighter.GetResult())
                     {
+                        // The engine's filename field holds the absolute path on disk, so its fragment
+                        // printed the storage location (C:\..., /data/...). Every other response is
+                        // storage-relative: show the relative path for that field instead.
+                        if (string.Equals(container.FieldName, "filename", StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (written >= maxFragmentsPerDocument) break;
+                            sb.AppendLine($"  [{container.FieldName}] {file}");
+                            written++;
+                            continue;
+                        }
+
                         foreach (var fragment in container.GetFragments())
                         {
                             if (written >= maxFragmentsPerDocument) break;

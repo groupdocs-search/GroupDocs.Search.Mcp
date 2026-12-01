@@ -90,7 +90,7 @@
     <PackageReference Include="ModelContextProtocol" Version="$(ModelContextProtocol)" />
   </ItemGroup>
 
-  <!-- GroupDocs.Search 26.10.0 is a single netstandard2.1 package. It declares SkiaSharp +
+  <!-- GroupDocs.Search 26.11.0 resolves GroupDocs.Search.Net100 under net10.0. It declares SkiaSharp +
        SkiaSharp.NativeAssets.Linux.NoDependencies (3.119.1), System.Drawing.Common 6.0.0 and
        Microsoft.ML.OnnxRuntime 1.22.1 transitively, so libSkiaSharp.so and the ONNX natives ship
        without our help. The StripMobileAndExoticRuntimes target above trims the mobile/exotic
