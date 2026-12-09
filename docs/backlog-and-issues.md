@@ -4,7 +4,7 @@ Running list of ideas, planned work, and known limitations for the GroupDocs.Sea
 Grouped by topic. Terse on purpose — each line is a ticket, not an essay. `[ ]` = open,
 `[x]` = shipped (kept for context).
 
-**Current surface (26.12.0):** `create_index`, `add_to_index`, `update_index`, `remove_from_index`,
+**Current surface (26.12.1):** `create_index`, `add_to_index`, `update_index`, `remove_from_index`,
 `search`, `get_text_fragments`, `get_index_info`, plus Core's `get_license_status`.
 
 **Channel: Docker/GHCR only (OCI).** The packed tool is 280.9 MiB (measured 2026-10-14), over

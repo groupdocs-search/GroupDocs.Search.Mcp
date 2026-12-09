@@ -31,7 +31,8 @@ LABEL io.modelcontextprotocol.server.name="io.github.groupdocs-search/groupdocs-
       org.opencontainers.image.description="MCP server exposing GroupDocs.Search for .NET as AI-callable tools (create_index, add_to_index, update_index, remove_from_index, search, get_text_fragments, get_index_info) - full-text, boolean, phrase and fuzzy search over PDF, Office, email and 70+ formats, locally, for Claude, Cursor, GitHub Copilot, and other MCP agents." \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.source="https://github.com/groupdocs-search/GroupDocs.Search.Mcp" \
-      org.opencontainers.image.url="https://github.com/groupdocs-search/GroupDocs.Search.Mcp/pkgs/container/search-net-mcp" \
+      org.opencontainers.image.url="https://products.groupdocs.com/search/mcp/" \
+      org.opencontainers.image.documentation="https://docs.groupdocs.com/search/mcp/" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.vendor="Aspose Pty Ltd"
 

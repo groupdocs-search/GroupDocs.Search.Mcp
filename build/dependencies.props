@@ -12,7 +12,7 @@
 
   <PropertyGroup Label="Package information">
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/groupdocs-search/GroupDocs.Search.Mcp</PackageProjectUrl>
+    <PackageProjectUrl>https://products.groupdocs.com/search/mcp/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/groupdocs-search/GroupDocs.Search.Mcp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <Authors>GroupDocs Contributors</Authors>
@@ -24,7 +24,7 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Package Versions">
-    <GroupDocsSearchMcp>26.12.0</GroupDocsSearchMcp>
+    <GroupDocsSearchMcp>26.12.1</GroupDocsSearchMcp>
   </PropertyGroup>
 
   <PropertyGroup Label="External Dependency Versions">

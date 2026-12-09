@@ -1,12 +1,23 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "description": "MCP server for GroupDocs.Search — index documents and run full-text search via AI agents.",
+  "title": "GroupDocs.Search MCP Server",
+  "websiteUrl": "https://products.groupdocs.com/search/mcp/",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/groupdocs-search/GroupDocs.Search.Mcp/master/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "128x128"
+      ]
+    }
+  ],
   "name": "io.github.groupdocs-search/groupdocs-search-mcp",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/groupdocs-search/search-net-mcp:26.12.0",
+      "identifier": "ghcr.io/groupdocs-search/search-net-mcp:26.12.1",
       "transport": {
         "type": "stdio"
       },

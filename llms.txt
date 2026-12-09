@@ -39,6 +39,8 @@ The MCP server is MIT; the underlying GroupDocs.Search engine requires a license
 
 ## Key links
 
+- Product page: https://products.groupdocs.com/search/mcp/
+- Documentation: https://docs.groupdocs.com/search/mcp/ (Markdown: https://docs.groupdocs.com/search/mcp.md)
 - GHCR package: https://github.com/orgs/groupdocs-search/packages/container/package/search-net-mcp
 - Repository: https://github.com/groupdocs-search/GroupDocs.Search.Mcp
 - Tests and how-to guides: https://github.com/groupdocs-search/GroupDocs.Search.Mcp.Tests

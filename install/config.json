@@ -6,6 +6,8 @@
   "registryName": "io.github.groupdocs-search/groupdocs-search-mcp",
   "ghcrImage": "ghcr.io/groupdocs-search/search-net-mcp",
   "testsRepo": "groupdocs-search/GroupDocs.Search.Mcp.Tests",
+  "sourceUrl": "https://github.com/groupdocs-search/GroupDocs.Search.Mcp",
+  "defaultBranch": "master",
   "command": "docker",
   "args": ["run", "--rm", "-i", "-v", "/path/to/documents:/data", "ghcr.io/groupdocs-search/search-net-mcp:latest"]
 }

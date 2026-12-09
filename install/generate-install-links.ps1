@@ -32,6 +32,11 @@ $version = $m.Groups[1].Value.Trim()
 
 $name     = $cfg.name
 $pkg      = $cfg.packageId
+# Absolute links to install/generated/: README.md is also the nuget.org package page and the base of
+# the Docker Hub overview, and both render it without a base URL, so a relative link is dead there.
+if (-not $cfg.sourceUrl -or -not $cfg.defaultBranch) { throw "install/config.json needs sourceUrl and defaultBranch" }
+$genBlob = "$($cfg.sourceUrl)/blob/$($cfg.defaultBranch)/install/generated"
+$genTree = "$($cfg.sourceUrl)/tree/$($cfg.defaultBranch)/install/generated"
 $isDocker = ($cfg.command -eq 'docker')
 $argsJson = '["' + ($cfg.args -join '", "') + '"]'
 
@@ -171,8 +176,8 @@ $badgeInsiders = "[![Install in VS Code Insiders](https://img.shields.io/badge/V
 $badgeCursor   = "[![Add to Cursor](https://img.shields.io/badge/Cursor-Add_MCP-111111)](${cursorUrl})"
 # Codex and Windsurf have no URL install scheme (Codex = CLI command, Windsurf = config
 # file only), so their panel badges link to the generated setup guides instead.
-$badgeCodex    = "[![Codex CLI setup](https://img.shields.io/badge/Codex_CLI-Setup-e5541b)](install/generated/codex.md)"
-$badgeWindsurf = "[![Windsurf setup](https://img.shields.io/badge/Windsurf-Setup-0e8a7d)](install/generated/windsurf.md)"
+$badgeCodex    = "[![Codex CLI setup](https://img.shields.io/badge/Codex_CLI-Setup-e5541b)]($genBlob/codex.md)"
+$badgeWindsurf = "[![Windsurf setup](https://img.shields.io/badge/Windsurf-Setup-0e8a7d)]($genBlob/windsurf.md)"
 
 # ---------------------------------------------------------------- generated files
 $files = [ordered]@{}
@@ -265,7 +270,7 @@ $badgeVsCode $badgeInsiders $badgeCursor $badgeCodex $badgeWindsurf
 > the volume mount after install; an empty GROUPDOCS_LICENSE_PATH runs in evaluation mode.
 >
 > **More clients** - ready-made configs for Claude Code, Codex CLI, Visual Studio 2022,
-> Cursor, Windsurf, Cline, and JetBrains Rider live in [``install/generated/``](install/generated/).
+> Cursor, Windsurf, Cline, and JetBrains Rider live in [``install/generated/``]($genTree/).
 <!-- install-buttons:end -->
 "@
 

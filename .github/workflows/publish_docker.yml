@@ -121,3 +121,17 @@ jobs:
           tags: ${{ steps.tags.outputs.list }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      # Docker Hub shows this text on the repository page; the overview is docker/README.hub.md.
+      # It needs a token with Read, Write, Delete scope; a failure here must not fail a release whose
+      # image is already pushed.
+      - name: Update Docker Hub description
+        if: steps.reg.outputs.dockerhub == 'true'
+        uses: peter-evans/dockerhub-description@v4
+        continue-on-error: true
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ steps.images.outputs.dockerhub }}
+          short-description: 'MCP server for GroupDocs.Search — index documents and run full-text search via AI agents.'
+          readme-filepath: ./docker/README.hub.md
